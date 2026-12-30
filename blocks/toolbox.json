@@ -1,0 +1,270 @@
+[
+  {
+    "id": "pins",
+    "name": "%{BKY_CAT_ARDUINO_PINS}",
+    "color": "#00979D",
+    "order": 10,
+    "contents": [
+      {
+        "kind": "block",
+        "type": "arduino_pin_mode",
+        "fields": {
+          "PIN": "13",
+          "MODE": "OUTPUT"
+        }
+      },
+      {
+        "kind": "block",
+        "type": "arduino_digital_write",
+        "fields": {
+          "PIN": "13",
+          "STATE": "HIGH"
+        }
+      },
+      {
+        "kind": "block",
+        "type": "arduino_digital_read",
+        "fields": {
+          "PIN": "2"
+        }
+      },
+      {
+        "kind": "sep",
+        "gap": "24"
+      },
+      {
+        "kind": "block",
+        "type": "arduino_analog_read",
+        "fields": {
+          "PIN": "0"
+        }
+      },
+      {
+        "kind": "block",
+        "type": "arduino_analog_write",
+        "fields": {
+          "PIN": "9"
+        },
+        "inputs": {
+          "VALUE": {
+            "shadow": {
+              "type": "math_number",
+              "fields": {
+                "NUM": 128
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "motors",
+    "name": "%{BKY_CAT_ARDUINO_MOTORS}",
+    "color": "#3B7BE0",
+    "order": 20,
+    "contents": [
+      {
+        "kind": "block",
+        "type": "arduino_servo_write",
+        "fields": {
+          "PIN": "9"
+        },
+        "inputs": {
+          "ANGLE": {
+            "shadow": {
+              "type": "math_number",
+              "fields": {
+                "NUM": 90
+              }
+            }
+          }
+        }
+      },
+      {
+        "kind": "sep",
+        "gap": "24"
+      },
+      {
+        "kind": "block",
+        "type": "arduino_motor_setup",
+        "fields": {
+          "MOTOR": "M1",
+          "IN1": "7",
+          "IN2": "8",
+          "EN": "5"
+        }
+      },
+      {
+        "kind": "block",
+        "type": "arduino_motor_setup_pwm",
+        "fields": {
+          "MOTOR": "M1",
+          "A": "5",
+          "B": "6"
+        }
+      },
+      {
+        "kind": "block",
+        "type": "arduino_motor_run",
+        "fields": {
+          "MOTOR": "M1"
+        },
+        "inputs": {
+          "SPEED": {
+            "shadow": {
+              "type": "math_number",
+              "fields": {
+                "NUM": 200
+              }
+            }
+          }
+        }
+      },
+      {
+        "kind": "block",
+        "type": "arduino_motor_stop",
+        "fields": {
+          "MOTOR": "M1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sensors",
+    "name": "%{BKY_CAT_ARDUINO_SENSORS}",
+    "color": "#29B2CC",
+    "order": 25,
+    "contents": [
+      {
+        "kind": "block",
+        "type": "arduino_ultrasonic",
+        "fields": {
+          "TRIG": "12",
+          "ECHO": "11"
+        }
+      },
+      {
+        "kind": "block",
+        "type": "arduino_button",
+        "fields": {
+          "PIN": "2",
+          "STATE": "CLICKED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sound",
+    "name": "%{BKY_CAT_ARDUINO_SOUND}",
+    "color": "#C2489C",
+    "order": 40,
+    "contents": [
+      {
+        "kind": "block",
+        "type": "arduino_tone",
+        "fields": {
+          "PIN": "8"
+        },
+        "inputs": {
+          "FREQ": {
+            "shadow": {
+              "type": "math_number",
+              "fields": {
+                "NUM": 440
+              }
+            }
+          }
+        }
+      },
+      {
+        "kind": "block",
+        "type": "arduino_no_tone",
+        "fields": {
+          "PIN": "8"
+        }
+      }
+    ]
+  },
+  {
+    "id": "control",
+    "contents": [
+      {
+        "kind": "block",
+        "type": "arduino_millis"
+      }
+    ]
+  },
+  {
+    "id": "ops",
+    "contents": [
+      {
+        "kind": "block",
+        "type": "arduino_map",
+        "inputs": {
+          "VALUE": {
+            "shadow": {
+              "type": "math_number",
+              "fields": {
+                "NUM": 512
+              }
+            }
+          },
+          "FROM_LOW": {
+            "shadow": {
+              "type": "math_number",
+              "fields": {
+                "NUM": 0
+              }
+            }
+          },
+          "FROM_HIGH": {
+            "shadow": {
+              "type": "math_number",
+              "fields": {
+                "NUM": 1023
+              }
+            }
+          },
+          "TO_LOW": {
+            "shadow": {
+              "type": "math_number",
+              "fields": {
+                "NUM": 0
+              }
+            }
+          },
+          "TO_HIGH": {
+            "shadow": {
+              "type": "math_number",
+              "fields": {
+                "NUM": 255
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "looks",
+    "contents": [
+      {
+        "kind": "label",
+        "text": "%{BKY_ARDUINO_SERIAL_LABEL}"
+      },
+      {
+        "kind": "block",
+        "type": "arduino_serial_available"
+      },
+      {
+        "kind": "block",
+        "type": "arduino_serial_read_line"
+      },
+      {
+        "kind": "block",
+        "type": "arduino_serial_read_number"
+      }
+    ]
+  }
+]

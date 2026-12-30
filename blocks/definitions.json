@@ -1,0 +1,388 @@
+[
+  {
+    "type": "arduino_pin_mode",
+    "message0": "%{BKY_ARDUINO_PIN_MODE}",
+    "args0": [
+      {
+        "type": "field_port",
+        "name": "PIN",
+        "kind": "gpio"
+      },
+      {
+        "type": "field_dropdown",
+        "name": "MODE",
+        "options": [
+          ["%{BKY_ARDUINO_MODE_OUTPUT}", "OUTPUT"],
+          ["%{BKY_ARDUINO_MODE_INPUT}", "INPUT"],
+          ["%{BKY_ARDUINO_MODE_INPUT_PULLUP}", "INPUT_PULLUP"]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_PIN_MODE_TOOLTIP}"
+  },
+  {
+    "type": "arduino_digital_write",
+    "message0": "%{BKY_ARDUINO_DIGITAL_WRITE}",
+    "args0": [
+      {
+        "type": "field_port",
+        "name": "PIN",
+        "kind": "gpio"
+      },
+      {
+        "type": "field_dropdown",
+        "name": "STATE",
+        "options": [
+          ["%{BKY_ARDUINO_HIGH}", "HIGH"],
+          ["%{BKY_ARDUINO_LOW}", "LOW"]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_DIGITAL_WRITE_TOOLTIP}"
+  },
+  {
+    "type": "arduino_digital_read",
+    "message0": "%{BKY_ARDUINO_DIGITAL_READ}",
+    "args0": [
+      {
+        "type": "field_port",
+        "name": "PIN",
+        "kind": "gpio"
+      }
+    ],
+    "output": null,
+    "tooltip": "%{BKY_ARDUINO_DIGITAL_READ_TOOLTIP}"
+  },
+  {
+    "type": "arduino_analog_read",
+    "message0": "%{BKY_ARDUINO_ANALOG_READ}",
+    "args0": [
+      {
+        "type": "field_port",
+        "name": "PIN",
+        "kind": "analog"
+      }
+    ],
+    "output": "Number",
+    "tooltip": "%{BKY_ARDUINO_ANALOG_READ_TOOLTIP}"
+  },
+  {
+    "type": "arduino_analog_write",
+    "message0": "%{BKY_ARDUINO_ANALOG_WRITE}",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "PIN",
+        "options": [
+          ["~3", "3"],
+          ["~5", "5"],
+          ["~6", "6"],
+          ["~9", "9"],
+          ["~10", "10"],
+          ["~11", "11"]
+        ]
+      },
+      {
+        "type": "input_value",
+        "name": "VALUE",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_ANALOG_WRITE_TOOLTIP}"
+  },
+  {
+    "type": "arduino_tone",
+    "message0": "%{BKY_ARDUINO_TONE}",
+    "args0": [
+      {
+        "type": "field_port",
+        "name": "PIN",
+        "kind": "gpio"
+      },
+      {
+        "type": "input_value",
+        "name": "FREQ",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_TONE_TOOLTIP}"
+  },
+  {
+    "type": "arduino_no_tone",
+    "message0": "%{BKY_ARDUINO_NO_TONE}",
+    "args0": [
+      {
+        "type": "field_port",
+        "name": "PIN",
+        "kind": "gpio"
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_NO_TONE_TOOLTIP}"
+  },
+  {
+    "type": "arduino_millis",
+    "message0": "%{BKY_ARDUINO_MILLIS}",
+    "output": "Number",
+    "tooltip": "%{BKY_ARDUINO_MILLIS_TOOLTIP}"
+  },
+  {
+    "type": "arduino_map",
+    "message0": "%{BKY_ARDUINO_MAP}",
+    "args0": [
+      {
+        "type": "input_value",
+        "name": "VALUE",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "FROM_LOW",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "FROM_HIGH",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "TO_LOW",
+        "check": "Number"
+      },
+      {
+        "type": "input_value",
+        "name": "TO_HIGH",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "output": "Number",
+    "tooltip": "%{BKY_ARDUINO_MAP_TOOLTIP}"
+  },
+  {
+    "type": "arduino_servo_write",
+    "message0": "%{BKY_ARDUINO_SERVO_WRITE}",
+    "args0": [
+      {
+        "type": "field_port",
+        "name": "PIN",
+        "kind": "gpio"
+      },
+      {
+        "type": "input_value",
+        "name": "ANGLE",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_SERVO_WRITE_TOOLTIP}"
+  },
+  {
+    "type": "arduino_motor_setup",
+    "message0": "%{BKY_ARDUINO_MOTOR_SETUP}",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "MOTOR",
+        "options": [
+          ["M1", "M1"],
+          ["M2", "M2"],
+          ["M3", "M3"],
+          ["M4", "M4"]
+        ]
+      }
+    ],
+    "message1": "%{BKY_ARDUINO_MOTOR_SETUP_PINS}",
+    "args1": [
+      {
+        "type": "field_port",
+        "name": "IN1",
+        "kind": "gpio"
+      },
+      {
+        "type": "field_port",
+        "name": "IN2",
+        "kind": "gpio"
+      },
+      {
+        "type": "field_dropdown",
+        "name": "EN",
+        "options": [
+          ["~3", "3"],
+          ["~5", "5"],
+          ["~6", "6"],
+          ["~9", "9"],
+          ["~10", "10"],
+          ["~11", "11"]
+        ]
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_MOTOR_SETUP_TOOLTIP}"
+  },
+  {
+    "type": "arduino_motor_setup_pwm",
+    "message0": "%{BKY_ARDUINO_MOTOR_SETUP_PWM}",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "MOTOR",
+        "options": [
+          ["M1", "M1"],
+          ["M2", "M2"],
+          ["M3", "M3"],
+          ["M4", "M4"]
+        ]
+      }
+    ],
+    "message1": "%{BKY_ARDUINO_MOTOR_SETUP_PWM_PINS}",
+    "args1": [
+      {
+        "type": "field_dropdown",
+        "name": "A",
+        "options": [
+          ["~3", "3"],
+          ["~5", "5"],
+          ["~6", "6"],
+          ["~9", "9"],
+          ["~10", "10"],
+          ["~11", "11"]
+        ]
+      },
+      {
+        "type": "field_dropdown",
+        "name": "B",
+        "options": [
+          ["~3", "3"],
+          ["~5", "5"],
+          ["~6", "6"],
+          ["~9", "9"],
+          ["~10", "10"],
+          ["~11", "11"]
+        ]
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_MOTOR_SETUP_PWM_TOOLTIP}"
+  },
+  {
+    "type": "arduino_motor_run",
+    "message0": "%{BKY_ARDUINO_MOTOR_RUN}",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "MOTOR",
+        "options": [
+          ["M1", "M1"],
+          ["M2", "M2"],
+          ["M3", "M3"],
+          ["M4", "M4"]
+        ]
+      },
+      {
+        "type": "input_value",
+        "name": "SPEED",
+        "check": "Number"
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_MOTOR_RUN_TOOLTIP}"
+  },
+  {
+    "type": "arduino_motor_stop",
+    "message0": "%{BKY_ARDUINO_MOTOR_STOP}",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "MOTOR",
+        "options": [
+          ["M1", "M1"],
+          ["M2", "M2"],
+          ["M3", "M3"],
+          ["M4", "M4"]
+        ]
+      }
+    ],
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_MOTOR_STOP_TOOLTIP}"
+  },
+  {
+    "type": "arduino_ultrasonic",
+    "message0": "%{BKY_ARDUINO_ULTRASONIC}",
+    "message1": "%{BKY_ARDUINO_ULTRASONIC_PINS}",
+    "args1": [
+      {
+        "type": "field_port",
+        "name": "TRIG",
+        "kind": "gpio"
+      },
+      {
+        "type": "field_port",
+        "name": "ECHO",
+        "kind": "gpio"
+      }
+    ],
+    "output": "Number",
+    "tooltip": "%{BKY_ARDUINO_ULTRASONIC_TOOLTIP}"
+  },
+  {
+    "type": "arduino_button",
+    "message0": "%{BKY_ARDUINO_BUTTON}",
+    "args0": [
+      {
+        "type": "field_port",
+        "name": "PIN",
+        "kind": "gpio"
+      },
+      {
+        "type": "field_dropdown",
+        "name": "STATE",
+        "options": [
+          ["%{BKY_ARDUINO_BUTTON_CLICKED}", "CLICKED"],
+          ["%{BKY_ARDUINO_BUTTON_DOWN}", "DOWN"]
+        ]
+      }
+    ],
+    "output": "Boolean",
+    "tooltip": "%{BKY_ARDUINO_BUTTON_TOOLTIP}"
+  },
+  {
+    "type": "arduino_serial_available",
+    "message0": "%{BKY_ARDUINO_SERIAL_AVAILABLE}",
+    "output": "Boolean",
+    "tooltip": "%{BKY_ARDUINO_SERIAL_AVAILABLE_TOOLTIP}"
+  },
+  {
+    "type": "arduino_serial_read_line",
+    "message0": "%{BKY_ARDUINO_SERIAL_READ_LINE}",
+    "output": "String",
+    "tooltip": "%{BKY_ARDUINO_SERIAL_READ_LINE_TOOLTIP}"
+  },
+  {
+    "type": "arduino_serial_read_number",
+    "message0": "%{BKY_ARDUINO_SERIAL_READ_NUMBER}",
+    "output": "Number",
+    "tooltip": "%{BKY_ARDUINO_SERIAL_READ_NUMBER_TOOLTIP}"
+  }
+]
