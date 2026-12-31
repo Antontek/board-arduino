@@ -122,7 +122,21 @@ export const provides = {
   arduino_motor_setup_pwm: (block) => ({ [motorKey(motorOf(block))]: "pwm" }),
 };
 
+// 板上的 LED（標示 L）接在 LED_BUILTIN（Arduino 核心定義的腳位常數）；Arduino AVR 開發板（Uno、Nano、Mega）皆為 D13
+const LED_PIN = "13";
+
 export default {
+  // 與「數位輸出」相同：未以「腳位 設為」設定 D13 時，於 setup() 開頭設為輸出。
+  // 登記代號與「數位輸出 腳位 D13」相同，兩者並用時 pinMode 只加一次
+  arduino_builtin_led: (block, generator) => {
+    if (!hasPinMode(block, LED_PIN))
+      generator.add(
+        "setup",
+        `pinMode ${LED_PIN}`,
+        "pinMode(LED_BUILTIN, OUTPUT);",
+      );
+    return `digitalWrite(LED_BUILTIN, ${block.getFieldValue("STATE")});\n`;
+  },
   arduino_pin_mode: (block) =>
     `pinMode(${pin(block)}, ${block.getFieldValue("MODE")});\n`,
   // 未以「腳位 設為」設定的腳位，於 setup() 開頭設為輸出（與 Arduino 範例 Blink 相同），同一腳位只加一次

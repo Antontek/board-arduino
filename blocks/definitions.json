@@ -1,5 +1,23 @@
 [
   {
+    "type": "arduino_builtin_led",
+    "message0": "%{BKY_ARDUINO_BUILTIN_LED}",
+    "args0": [
+      {
+        "type": "field_dropdown",
+        "name": "STATE",
+        "options": [
+          ["%{BKY_ARDUINO_LED_ON}", "HIGH"],
+          ["%{BKY_ARDUINO_LED_OFF}", "LOW"]
+        ]
+      }
+    ],
+    "inputsInline": true,
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "%{BKY_ARDUINO_BUILTIN_LED_TOOLTIP}"
+  },
+  {
     "type": "arduino_pin_mode",
     "message0": "%{BKY_ARDUINO_PIN_MODE}",
     "args0": [
@@ -206,10 +224,7 @@
           ["M3", "M3"],
           ["M4", "M4"]
         ]
-      }
-    ],
-    "message1": "%{BKY_ARDUINO_MOTOR_SETUP_PINS}",
-    "args1": [
+      },
       {
         "type": "field_port",
         "name": "IN1",
@@ -250,10 +265,7 @@
           ["M3", "M3"],
           ["M4", "M4"]
         ]
-      }
-    ],
-    "message1": "%{BKY_ARDUINO_MOTOR_SETUP_PWM_PINS}",
-    "args1": [
+      },
       {
         "type": "field_dropdown",
         "name": "A",
@@ -330,8 +342,7 @@
   {
     "type": "arduino_ultrasonic",
     "message0": "%{BKY_ARDUINO_ULTRASONIC}",
-    "message1": "%{BKY_ARDUINO_ULTRASONIC_PINS}",
-    "args1": [
+    "args0": [
       {
         "type": "field_port",
         "name": "TRIG",
