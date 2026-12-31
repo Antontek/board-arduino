@@ -1,7 +1,7 @@
 // Arduino 開發板套件（arduino.avr）：Arduino AVR 系列的開發板，目前為 Arduino Uno R3。
 // 程式碼類型使用平台的 cpp（C++／Arduino）：共用積木的 C++ 寫法由平台提供，本資料夾僅包含開發板設定、
 // 積木（blocks/）及範例（samples/）。產生的程式與 Arduino IDE 的草稿碼（sketch）相同，可直接貼到 Arduino IDE 編譯、上傳。
-// 網站的「執行」「下載」：程式碼送至編譯伺服器編譯後，透過 USB 寫入開發板（平台的 arduino 協定與 arduino-server 編譯器）。
+// 「執行」「下載」：桌面版以本套件的編譯工具包（toolchain/）在電腦上編譯，網頁版送至編譯伺服器，再透過 USB 寫入開發板（平台的 arduino 協定）。
 // 打包：在 O Bricks Board Kit 執行 npm run pack -- <此資料夾的路徑>
 import { boardImage, defineBoards } from '@/lib/registry/define'
 import blocks from './blocks'
@@ -40,10 +40,10 @@ export default defineBoards({
       targets: {
         cpp: {
           blocks: ['core', 'arduino'],
-          // 編譯與寫入：網站將程式碼送至編譯伺服器（Arduino 官方 arduino-cli）取得 Intel HEX，
+          // 編譯與寫入：桌面版使用編譯工具包，網頁版使用編譯伺服器（皆為 Arduino 官方 arduino-cli）取得 Intel HEX，
           // 再透過 USB 以 Uno 的開機程式（Optiboot，STK500 第 1 版）寫入。數值取自 arduino:avr 的 boards.txt 與 ATmega328P 規格
           protocol: 'arduino',
-          compilers: ['arduino-server'],
+          compilers: ['arduino-cli', 'arduino-server'],
           fqbn: 'arduino:avr:uno',
           upload: {
             protocol: 'stk500v1', // boards.txt：upload.protocol=arduino

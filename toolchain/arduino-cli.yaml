@@ -1,0 +1,10 @@
+# 工具包內 arduino-cli 的設定檔。資料夾（directories、build_cache）不在此指定：
+# O Bricks 桌面版執行時以環境變數指定為工具包與 O Bricks 自己的快取資料夾，不使用電腦上原有的 Arduino 資料夾
+board_manager:
+  additional_urls: []
+library:
+  enable_unsafe_install: false
+output:
+  no_color: true
+updater:
+  enable_notification: false

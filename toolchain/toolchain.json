@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "release": "https://github.com/Antontek/board-arduino/releases/download/v1.1.0/",
+  "packages": {
+    "mac-arm64": {
+      "url": "https://github.com/Antontek/board-arduino/releases/download/v1.1.0/arduino.avr-mac-arm64-arduino-cli-1.0.0.zip",
+      "size": 95435122,
+      "sha256": "95bc9de7766752de6dc7fe8adb3d9fd09dd0af3a1e522a1cfd3ab1c18b8b2611"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# 各作業系統的編譯工具（數百 MB）：只放在電腦上，打包成工具包後附於 GitHub Release
+toolchain/mac-arm64/
+toolchain/mac-x64/
+toolchain/win-x64/
+toolchain/linux-x64/
+toolchain/linux-arm64/
+.DS_Store
