@@ -7,9 +7,6 @@ import { boardImage, defineBoards } from '@/lib/registry/define'
 import blocks from './blocks'
 import samples from './samples'
 
-// 照片來源（Wikimedia Commons 的檔案頁）
-const commons = file => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}`
-
 // Uno R3 的腳位（ATmega328P）：D0、D1 為序列埠（Serial，輸出到主控台使用），不列入 gpio；D13 接板上的 LED（LED_BUILTIN）。
 // 值為 Arduino 程式使用的腳位編號；analog 的值為類比通道編號，產生程式碼時寫成 A0～A5
 const digital = Array.from({ length: 12 }, (_, i) => {
@@ -35,8 +32,7 @@ export default defineBoards({
         en: 'Arduino Uno R3 (ATmega328P): digital pins D2–D13 (PWM: 3, 5, 6, 9, 10, 11), analog inputs A0–A5',
         ja: 'Arduino Uno R3（ATmega328P）：デジタルピン D2～D13（PWM：3、5、6、9、10、11）、アナログ入力 A0～A5',
       },
-      image: boardImage(new URL('./images/uno.jpg', import.meta.url)),
-      imageCredit: { author: 'SparkFun Electronics', license: 'CC BY 2.0', url: commons('Arduino Uno - R3.jpg') },
+      image: boardImage(new URL('./images/uno.svg', import.meta.url)),
       targets: {
         cpp: {
           blocks: ['core', 'arduino'],
@@ -45,6 +41,7 @@ export default defineBoards({
           protocol: 'arduino',
           compilers: ['arduino-cli', 'arduino-server'],
           fqbn: 'arduino:avr:uno',
+          memory: 2048, // ATmega328P 的 SRAM（bytes）：平台依此決定清單最多幾項
           upload: {
             protocol: 'stk500v1', // boards.txt：upload.protocol=arduino
             baudRate: 115200, // upload.speed
